@@ -1,0 +1,172 @@
+{
+ "bhubaneswar": {
+  "window": [
+   85.78,
+   20.24,
+   85.88,
+   20.33
+  ],
+  "bursts": {
+   "DESCENDING": "121_258707_IW1",
+   "ASCENDING": "158_337339_IW3"
+  },
+  "ndates": {
+   "DESCENDING": 210,
+   "ASCENDING": 1
+  }
+ },
+ "mumbai": {
+  "window": [
+   72.8,
+   18.98,
+   72.93,
+   19.08
+  ],
+  "bursts": {
+   "ASCENDING": "071_150463_IW2"
+  },
+  "ndates": {
+   "ASCENDING": 1
+  }
+ },
+ "delhi": {
+  "window": [
+   77.0,
+   28.52,
+   77.12,
+   28.62
+  ],
+  "bursts": {
+   "DESCENDING": "136_290876_IW1",
+   "ASCENDING": "027_056012_IW2"
+  },
+  "ndates": {
+   "DESCENDING": 182,
+   "ASCENDING": 210
+  }
+ },
+ "kolkata": {
+  "window": [
+   88.31,
+   22.51,
+   88.42,
+   22.595
+  ],
+  "bursts": {
+   "ASCENDING": "012_023757_IW2"
+  },
+  "ndates": {
+   "ASCENDING": 214
+  }
+ },
+ "bengaluru": {
+  "window": [
+   77.6,
+   12.83,
+   77.7,
+   12.93
+  ],
+  "bursts": {
+   "DESCENDING": "165_353260_IW2"
+  }
+ },
+ "hyderabad": {
+  "window": [
+   78.37,
+   17.33,
+   78.56,
+   17.44
+  ],
+  "bursts": {
+   "DESCENDING": "165_353233_IW2"
+  },
+  "gnss": "HYDE"
+ },
+ "chennai": {
+  "window": [
+   80.18,
+   12.98,
+   80.28,
+   13.08
+  ],
+  "bursts": {
+   "DESCENDING": "092_196460_IW1"
+  }
+ },
+ "amritsar": {
+  "window": [
+   74.82,
+   31.6,
+   74.92,
+   31.68
+  ],
+  "bursts": {
+   "DESCENDING": "034_071769_IW2",
+   "ASCENDING": "100_212828_IW3"
+  }
+ },
+ "jakarta": {
+  "window": [
+   106.78,
+   -6.22,
+   106.9,
+   -6.1
+  ],
+  "bursts": {
+   "ASCENDING": "098_210454_IW2"
+  },
+  "country": "Indonesia"
+ },
+ "doha": {
+  "window": [
+   51.44,
+   25.26,
+   51.58,
+   25.4
+  ],
+  "bursts": {
+   "ASCENDING": "101_214938_IW3"
+  },
+  "country": "Qatar"
+ },
+ "houston": {
+  "window": [
+   -95.6,
+   29.75,
+   -95.46,
+   29.87
+  ],
+  "bursts": {
+   "DESCENDING": "143_305904_IW1"
+  },
+  "country": "United States",
+  "role": "accuracy check (GPS)"
+ },
+ "madrid": {
+  "window": [
+   -3.77,
+   40.33,
+   -3.63,
+   40.45
+  ],
+  "bursts": {
+   "ASCENDING": "001_000237_IW2"
+  },
+  "country": "Spain",
+  "role": "dropped (not processed)"
+ },
+ "mexicocity": {
+  "window": [
+   -99.28,
+   19.29,
+   -99.14,
+   19.41
+  ],
+  "bursts": {
+   "DESCENDING": "041_086878_IW1"
+  },
+  "country": "Mexico",
+  "role": "accuracy check (GPS, NASA OPERA)",
+  "display": "Mexico City"
+ }
+}

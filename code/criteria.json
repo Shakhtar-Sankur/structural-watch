@@ -1,0 +1,22 @@
+{
+ "note": "Screening thresholds only. Structural Watch reports how measured differential motion compares with published tolerable limits; it is never a safety rating.",
+ "bridges": {
+  "source": "AASHTO LRFD Bridge Design Specifications, commentary C10.5.5.2 (deemed-to-satisfy limits), as cited in NCHRP Project 12-103 (National Academies, 2018) and state DOT surveys",
+  "definition": "angular distortion = differential settlement between adjacent supports / span length",
+  "multi_span_continuous": 0.004,
+  "single_span_simple": 0.008,
+  "caveat": "NCHRP 12-103 found tolerable movement depends on skew, span length and girder spacing; spans and support positions are not mapped, so 500 m stretches are a proxy"
+ },
+ "buildings_IS1904_1986_table1": {
+  "source": "IS 1904:1986, Table 1, clause 16.3.4 (permissible differential settlements and tilt for shallow foundations in soils); the code says values are a guide and the designer decides. IS 1904 was revised in 2021; check that edition before final publication.",
+  "definition": "tilt = differential settlement / distance between points of maximum and minimum settlement (clause 16.3.5)",
+  "isolated_sand_hard_clay": {"steel": "1/300", "rcc": "1/666", "multistorey_framed_panel_walls": "1/500", "water_towers_silos": "1/666"},
+  "raft_sand_hard_clay": {"steel": "1/300", "rcc": "1/500", "multistorey_framed_panel_walls": "1/400", "water_towers_silos": "1/400"},
+  "raft_plastic_clay": {"steel": "1/300", "rcc": "1/500", "multistorey_framed_panel_walls": "1/300", "water_towers_silos": "1/400"}
+ },
+ "buildings_classic": {
+  "source": "Skempton and MacDonald (1956); Bjerrum (1963); USACE EM 1110-1-1904; Poulos et al. (2001)",
+  "wall_cracking": "1/300 (Skempton-MacDonald), 1/500 (Bjerrum)",
+  "structural_damage": "1/150"
+ }
+}
