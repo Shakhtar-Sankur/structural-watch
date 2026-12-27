@@ -63,7 +63,7 @@ img.map{width:100%;border:1px solid var(--rule);margin:2mm 0;break-inside:avoid}
 .pending{color:var(--muted);font-style:italic}
 """
 H = [f'<!doctype html><html><head><meta charset="utf-8"><title>Structural Watch technical report</title><style>{css}</style></head><body>']
-H.append(f"""<section class="cover"><div class="kick">Strovia Group · Structural Watch</div>
+H.append(f"""<section class="cover"><div class="kick">Structural Watch · Sankur Kundu</div>
 <h1>Ground and structure movement in {scope()} from satellite radar, 2021–2026</h1>
 <p class="muted">Technical report · draft of {__import__('time').strftime('%d %B %Y')} · {ndone} of {len(strips)} radar strips processed</p>
 <div class="box"><b>What this is.</b> A screening study: it measures how the ground and mapped bridges, flyovers and metro lines
@@ -71,7 +71,7 @@ moved between 2021 and 2026, and compares that movement with published tolerable
 and does not replace inspection by a qualified engineer.</div></section>""")
 
 # 1 summary
-k = kapashera(); tot_b = sum(v['buildings'] for v in EXP.values()); tot10 = sum(v['sinking_gt10'] for v in EXP.values())
+k = kapashera(); tot_b = sum(v['buildings'] for v in EXP.values()); tot_r = sum(v['with_reading'] for v in EXP.values()); tot10 = sum(v['sinking_gt10'] for v in EXP.values())
 yrs = []
 for c in CITIES:
     f = f'{R}/{c}-structures.json'
@@ -82,7 +82,7 @@ yrs.sort()
 H.append('<h2 class="pb">1. Summary</h2><ul>')
 if yrs: H.append(f'<li>No mapped structure is close to the AASHTO deemed-to-satisfy angular-distortion limit (0.004) at its current rate. The shortest time to reach it is about {yrs[0][0]} years ({e(yrs[0][1])}, {yrs[0][2].title()}).</li>')
 if k: H.append(f'<li>The largest sinking area found is in south-west Delhi at {k["lat"]:.3f}°N, {k["lon"]:.3f}°E (Kapashera, near the airport): about {k["ha"]:.0f} hectares sinking at a median {abs(k["med"]):.0f} mm per year, up to {abs(k["mn"]):.0f} mm per year. A peer-reviewed study using the same satellites for 2014–2020 found Kapashera sinking faster than 11 cm per year (about 17 cm per year in 2016–2018) from groundwater pumping (Garg et al., Scientific Reports, 2022). Our lower 2021–2026 rates suggest the sinking has slowed there, though the methods and periods differ.</li>')
-if EXP: H.append(f'<li>Of {tot_b:,} buildings checked in the processed cities, {tot10:,} stand on ground sinking faster than 10 mm per year; most are in Delhi.</li>')
+if EXP: H.append(f'<li>Of {tot_b:,} buildings screened in the processed cities ({tot_r:,} with a reliable reading), {tot10:,} stand on ground sinking faster than 10 mm per year; most are in Delhi.</li>')
 H.append('<li>Several structures move differently from the ground around them. The movement-over-time charts show that some of these are new structures settling after construction rather than ongoing movement (section 6).</li></ul>')
 H.append('<table><tr><th>City</th><th>Satellite directions</th><th>Status</th><th class="n">Structures with readings</th><th class="n">Stretches flagged</th><th class="n">Buildings on ground sinking &gt;10 mm/yr</th></tr>')
 for c in CITIES:
@@ -121,7 +121,7 @@ for c in CITIES:
     r = orbit_corr(c)
     if r is not None: H.append(f'<tr><td>{c.title()}: ascending vs descending agreement (100 m smoothing)</td><td>correlation {r:.2f}</td></tr>')
 if k: H.append(f'<tr><td>Delhi: known subsidence hotspot (Kapashera)</td><td>found independently: {k["ha"]:.0f} ha, median {k["med"]:.0f} mm/yr (2021–2026); Garg et al. (2022) reported more than 110 mm/yr there for 2014–2020</td></tr>')
-for st, g in GN.items(): H.append(f'<tr><td>GNSS {st}: annual amplitude and phase</td><td>{e(g)}</td></tr>')
+for st, g in GN.items(): H.append(f'<tr><td>GNSS {st}: rate and annual motion</td><td>{e(g)}</td></tr>')
 if 'HYDE' not in GN: H.append('<tr><td>GNSS HYDE (Hyderabad)</td><td class="pending">runs when the Hyderabad strip is processed</td></tr>')
 H.append('<tr><td>GNSS IISC (Bengaluru)</td><td>not possible: the station is about 10 km outside the Bengaluru window</td></tr>')
 H.append('<tr><td>Our velocity fit vs MintPy\'s</td><td>correlation 0.999–1.000 in every processed strip</td></tr></table>')
@@ -165,7 +165,7 @@ H.append("""<h2 class="pb">7. Limits of this study</h2><ul>
 <li><b>Engineering comparison.</b> Spans and supports are not mapped, so angular distortion uses 500 m stretches as a proxy; building limits need foundation data and are not applied.</li>
 <li><b>Maps.</b> Structure and building outlines come from open map data and may be incomplete or out of date.</li></ul>""")
 H.append('<h2>8. Sources and credits</h2><p class="small">Contains modified Copernicus Sentinel data 2021–2026 (European Space Agency). Interferograms: NASA Alaska Satellite Facility HyP3. Time series: MintPy (Yunjun et al., 2019). Structures and buildings: Overture Maps Foundation, including OpenStreetMap data (© OpenStreetMap contributors, ODbL). GNSS: Nevada Geodetic Laboratory. Comparison study: Garg, S., Motagh, M., Indu, J., Karanam, V. (2022), Tracking hidden crisis in India\'s capital from space: implications of unsustainable groundwater use, Scientific Reports 12, 651, doi:10.1038/s41598-021-04193-9. Limits: AASHTO LRFD Bridge Design Specifications C10.5.5.2 as cited in NCHRP Project 12-103 (2018); IS 1904:1986 Table 1; Skempton and MacDonald (1956); Bjerrum (1963).</p>')
-H.append('<p class="small"><b>Open data licences.</b> Rate and coherence maps (GeoTIFF): CC BY 4.0, Strovia Group. Structure stretches (CSV, GeoJSON): Open Database License (ODbL) 1.0, as their geometry derives from OpenStreetMap data via Overture Maps.</p>')
+H.append('<p class="small"><b>Open data licences.</b> Rate and coherence maps (GeoTIFF): CC BY 4.0, Sankur Kundu. Structure stretches (CSV, GeoJSON): Open Database License (ODbL) 1.0, as their geometry derives from OpenStreetMap data via Overture Maps.</p>')
 H.append('</body></html>')
 open(f'{OUT}/structural-watch-report.html', 'w').write('\n'.join(H))
 print('report written;', ndone, 'of', len(strips), 'strips')

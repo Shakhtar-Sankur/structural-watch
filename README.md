@@ -6,7 +6,7 @@ then compares the movement with published tolerable limits.
 
 > Screening only, never a safety rating. It does not replace inspection by a qualified engineer.
 
-## Findings so far (27 December 2026; 9 of 14 radar strips processed)
+## Findings so far (27 December 2026; 9 of 16 radar strips processed)
 - **No mapped structure is close to the AASHTO angular-distortion limit (0.004)** at its current rate. The shortest time to
   reach it is about 118 years (Bijwasan Railway Flyover, Delhi).
 - **Largest sinking area: Kapashera, south-west Delhi** (28.528°N, 77.081°E, near the airport). About 257 hectares are sinking at a median
@@ -34,12 +34,10 @@ Comparison cities from NASA OPERA: Houston and Mexico City (`reports/cities/`).
 - GPS neither confirms nor contradicts it. The one public station (HYDE) rises 5.8 mm/yr in a global frame, with a shift of about
   16 mm in mid-2025; the radar shows +0.6 mm/yr there relative to the city median. The two use different baselines.
 
-The technical report is dated 24 December and still describes Hyderabad as interim.
-
 ## Contents
 | path | what |
 |---|---|
-| `reports/Strovia-Structural-Watch-Technical-Report-DRAFT.pdf` | method, validation, limits, all results (18 pages) |
+| `reports/Structural-Watch-Technical-Report-DRAFT.pdf` | method, validation, limits, all results (19 pages) |
 | `reports/cities/` | one report per city |
 | `opendata/<city>.zip` | vertical and east–west rates (GeoTIFF, 20 m), temporal coherence, and structure stretches (CSV/GeoJSON) with their own README |
 | `code/` | the pipeline: HyP3 job planning and download (`plan*.py`, `submit*.py`, `sw_download.py`), time series (`sw_pipeline.py`), structures and engineering checks (`segments.py`, `engineering*.py`), building exposure (`exposure.py`, `buildings_fetch*.py`), GNSS checks (`gnss_*.py`), NASA OPERA cities (`opera_*.py`), reports and open data (`report.py`, `cityreport.py`, `opendata.py`) |
@@ -48,5 +46,5 @@ Inputs are not included (radar stacks are many GB). HyP3 needs your own Earthdat
 
 ## Licences
 - **Code:** MIT.
-- **GeoTIFFs:** CC BY 4.0, Strovia Group (Hyderabad: Sankur Kundu). They contain modified Copernicus Sentinel data 2021–2026 (ESA).
+- **GeoTIFFs:** CC BY 4.0, Sankur Kundu. They contain modified Copernicus Sentinel data 2021–2026 (ESA).
 - **Structure stretches:** ODbL 1.0 (geometry from Overture Maps, including © OpenStreetMap contributors).

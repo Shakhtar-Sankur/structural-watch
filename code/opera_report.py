@@ -21,7 +21,7 @@ for c in sys.argv[1:]:
     yrs = sorted((o['years_to_aashto_0_004'], o['name'] or o['cls']) for o in seen if o['years_to_aashto_0_004'])
     dates = [str(x) for x in d['dates']]; nm = NAME[c]
     H = [f'<!doctype html><html><head><meta charset="utf-8"><title>Structural Watch: {nm}</title><style>{css}</style></head><body>']
-    H.append(f'<div class="kick">Strovia Group · Structural Watch · {time.strftime("%B %Y")}</div><h1>{nm}: ground and structure movement, 2021–2026</h1>')
+    H.append(f'<div class="kick">Structural Watch · Sankur Kundu · {time.strftime("%B %Y")}</div><h1>{nm}: ground and structure movement, 2021–2026</h1>')
     H.append(f'<p class="muted">Source: NASA OPERA DISP-S1 surface displacement, {len(dates)} dates from {dates[0][:4]}-{dates[0][4:6]} to {dates[-1][:4]}-{dates[-1][4:6]}, 30 m pixels; one viewing direction, line of sight; {ok.mean():.0%} of pixels reliable (mean temporal coherence ≥ {S["coherence_min"]}).</p>')
     H.append('<div class="box"><b>Screening results only, never a safety rating.</b> They show where movement is measurable and how it compares with published limits; only a qualified engineer\'s inspection can judge a structure.</div>')
     H.append('<div class="box"><b>Built on NASA&rsquo;s own processing.</b> For this city Structural Watch uses NASA&rsquo;s published OPERA ground-motion product instead of its own radar processing; the stretches, tests and limits are the same as for the other cities. Rates are along the satellite&rsquo;s line of sight (not converted to vertical) and relative to the city median'

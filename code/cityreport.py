@@ -13,7 +13,7 @@ for c in sys.argv[1:]:
     ss = [s for s in _r.strips if s.startswith(c + '-')]
     n_img = sum(len(_r.P[s]['dates']) for s in ss); n_pair = sum(len(_r.P[s]['pairs']) for s in ss)
     H = [f'<!doctype html><html><head><meta charset="utf-8"><title>Structural Watch: {c.title()}</title><style>{css}</style></head><body>']
-    H.append(f'<div class="kick">Strovia Group · Structural Watch · {time.strftime("%B %Y")}</div><h1>{c.title()}: ground and structure movement, 2021–2026</h1>')
+    H.append(f'<div class="kick">Structural Watch · Sankur Kundu · {time.strftime("%B %Y")}</div><h1>{c.title()}: ground and structure movement, 2021–2026</h1>')
     H.append(f'<p class="muted">{e(S["mode"])}. {len(ss)} radar strip{"s" if len(ss) > 1 else ""}, {n_img} images, {n_pair} interferograms, 20 m pixels; {S["reliable_fraction"]:.0%} of pixels reliable at coherence ≥ 0.9.</p>')
     H.append('<div class="box"><b>Screening results only, never a safety rating.</b> They show where movement is measurable and how it compares with published limits; only a qualified engineer\'s inspection can judge a structure.</div>')
     H.append('<h2>Key findings</h2><ul>')

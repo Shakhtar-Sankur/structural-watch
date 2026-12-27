@@ -51,7 +51,7 @@ def fetch(stack, workers=6):
     city = stack.split('-')[0]; root = f'clip/{stack}'; os.makedirs(root, exist_ok=True)
     stall = 0
     while True:
-        jobs = D.hy.find_jobs(name=f'strovia-sw-{stack}')
+        jobs = D.hy.find_jobs(name=f'structural-watch-{stack}')
         dirs = [x for x in glob.glob(f'{root}/*') if os.path.isdir(x)]
         for x in dirs:
             if not complete(x): shutil.rmtree(x)           # half-written: redo

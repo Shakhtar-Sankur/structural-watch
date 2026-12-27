@@ -1,4 +1,4 @@
-# Fetch finished strovia-sw-<stack> jobs, crop each to its city window (20 m grid), keep only
+# Fetch finished structural-watch-<stack> jobs, crop each to its city window (20 m grid), keep only
 # unw_phase/corr/conncomp (+ geometry layers once per stack), prepare for MintPy, delete the full product.
 import glob,json,os,shutil,subprocess,sys,tempfile,time
 import pyproj; os.environ.setdefault('PROJ_DATA',pyproj.datadir.get_data_dir())
@@ -29,7 +29,7 @@ if __name__=='__main__':
         pending=0
         for st in stacks:
             city=st.split('-')[0]; root=f'clip/{st}'; os.makedirs(root,exist_ok=True)
-            jobs=hy.find_jobs(name=f'strovia-sw-{st}')
+            jobs=hy.find_jobs(name=f'structural-watch-{st}')
             have={os.path.basename(x) for x in glob.glob(f'{root}/*')}
             ok=[j for j in jobs if j.status_code=='SUCCEEDED' and j.files and j.files[0]['filename'].removesuffix('.zip') not in have]
             pend=sum(j.status_code in('PENDING','RUNNING') for j in jobs); pending+=pend

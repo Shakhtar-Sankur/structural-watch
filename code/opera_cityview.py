@@ -32,7 +32,7 @@ summ = dict(product=f'NASA OPERA DISP-S1 ({city})', dates=[str(d['dates'][0]), s
             valid_pixels=int(valid.sum()), structures_inventory=len(inv), structures_measured=len(rows),
             city_median_los_mm_yr=round(float(np.nanmedian(V[valid])), 1),
             city_p5_los_mm_yr=round(float(np.nanpercentile(V[valid], 5)), 1),
-            note='Line-of-sight velocity relative to OPERA\'s reference; negative = moving away from the satellite (mostly sinking). Pixels with mean temporal coherence >= 0.5. Validation reference only; not a Strovia product and not a safety rating.',
+            note='Line-of-sight velocity relative to OPERA\'s reference; negative = moving away from the satellite (mostly sinking). Pixels with mean temporal coherence >= 0.5. Validation reference only; not a product of this project and not a safety rating.',
             structures=rows)
 json.dump(summ, open(f'results/opera_{city}_structures.json', 'w'), indent=1)
 fig, ax = plt.subplots(figsize=(8, 7.2), dpi=150)

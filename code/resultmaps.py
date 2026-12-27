@@ -1,4 +1,4 @@
-"""Draft result maps for the Strovia site: one per finished city.
+"""Draft result maps: one per finished city.
 Vertical ground motion (reliable pixels only), the mapped structures, and the stretches that move
 differently from their ground. Screening only; never a safety rating."""
 import sys, json, os, warnings, numpy as np

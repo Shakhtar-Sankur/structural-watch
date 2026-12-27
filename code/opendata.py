@@ -44,7 +44,7 @@ for city in sys.argv[1:]:
         with open(f'{d}/{city}_structure_stretches.csv', 'w', newline='') as f:
             w = csv.DictWriter(f, fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
     json.dump(dict(type='FeatureCollection', features=feats), open(f'{d}/{city}_structure_stretches.geojson', 'w'))
-    open(f'{d}/README.txt', 'w').write(f"""Strovia Structural Watch: {city.title()} open data
+    open(f'{d}/README.txt', 'w').write(f"""Structural Watch: {city.title()} open data
 {S['mode']}. Period 2021-2026. Pixel 20 m. CRS EPSG:{a['EPSG']} (GeoTIFFs), WGS84 (CSV, GeoJSON).
 
 Files
@@ -58,7 +58,7 @@ Caveats: screening results only, never a safety rating. Rates are relative to a 
 One-direction cities assume no sideways motion. See the technical report for method and limits.
 
 Licences:
-  GeoTIFFs: CC BY 4.0, Strovia Group. Contains modified Copernicus Sentinel data 2021-2026 (ESA),
+  GeoTIFFs: CC BY 4.0, Sankur Kundu. Contains modified Copernicus Sentinel data 2021-2026 (ESA),
             processed with NASA ASF HyP3 and MintPy.
   Structure stretches (CSV, GeoJSON): Open Database License (ODbL) 1.0, because their geometry is derived
             from Overture Maps data that includes OpenStreetMap (c) OpenStreetMap contributors.
