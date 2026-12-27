@@ -215,6 +215,20 @@ mintpy.plot = no
             log(stack, 'time series inverted; interferogram stack reduced to metadata', f'free {free_gb():.2f} GB')
     return w
 
+def inversion_finished(w):
+    """True only if the inversion wrote every date and a coherence map (a full disk can leave a file of zeros)."""
+    try:
+        with h5py.File(f'{w}/timeseries.h5', 'r') as t, h5py.File(f'{w}/temporalCoherence.h5', 'r') as c:
+            d = t['timeseries']
+            # one date (the reference date) is zero by definition
+            zero = sum(not np.any(d[i]) for i in range(d.shape[0]))
+            if zero <= 1 and np.any(c['temporalCoherence'][()] > 0): return True
+    except (OSError, KeyError):
+        pass
+    for f in ('timeseries.h5', 'temporalCoherence.h5', 'numInvIfgram.h5'):
+        if os.path.exists(f'{w}/{f}'): os.remove(f'{w}/{f}')
+    return False
+
 def summarise(stack, w):
     out = f'results/{stack}'; os.makedirs(out, exist_ok=True)
     # the corrected displacement history; never a *Residual* file
@@ -281,7 +295,7 @@ if __name__ == '__main__':
         if os.path.exists(f'results/{stack}/DONE'):
             continue
         log('=== strip', stack)
-        if os.path.exists(f'work/{stack}/timeseries.h5'):
+        if inversion_finished(f'work/{stack}'):
             start = 2; log(stack, 'resuming after the inversion step')
         elif os.path.exists(f'work/{stack}/inputs/ifgramStack.h5') and not os.path.isdir(f'clip/{stack}'):
             start = 1; log(stack, 'resuming after the load step')

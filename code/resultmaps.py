@@ -57,7 +57,7 @@ for city in sys.argv[1:]:
     ax.plot([sx, sx + 2000], [sy, sy], color=INK, lw=2.5); ax.text(sx + 1000, sy + 0.015 * (ext[3] - ext[2]), '2 km', ha='center', fontsize=8)
     cb = fig.colorbar(im, ax=ax, shrink=0.7, pad=0.02); cb.set_label('mm per year (blue rising, red sinking)')
     cb.outline.set_edgecolor('#D5DAE1')
-    ax.set_title(f'{city.title()}: {label}\nLines: mapped bridges, flyovers and metro lines.  Rings: stretches moving 2 mm/yr or more unlike their ground ({nflag})',
+    ax.set_title(f'{city.title()}: {label}\nLines: mapped bridges, flyovers and metro lines.\nRings: stretches moving 2 mm/yr or more unlike their ground ({nflag})',
                  fontsize=8.5, loc='left', color=INK)
     fig.text(0.01, 0.01, 'Sentinel-1 radar, 2021–2026. Screening results only, never a safety rating. Pixels shown only where the signal is reliable.', fontsize=7, color=MUTED)
     plt.tight_layout(rect=(0, 0.02, 1, 1)); plt.savefig(f'{OUT}/{city}.png', facecolor='white'); plt.close()
